@@ -438,7 +438,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cookie-cutter-core",
  "cookie-cutter-ipc",
@@ -449,7 +449,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ovenling-crossplatform",
  "ovenling-hotkeys",
@@ -462,7 +462,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-daemon"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-io",
  "async-signal",
@@ -498,7 +498,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-editor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "accesskit_unix",
  "async-io",
@@ -543,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-editor-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cookie-cutter-core",
  "cookie-cutter-shared-memory",
@@ -554,7 +554,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-ipc"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rustix",
  "serde",
@@ -565,7 +565,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cairo-rs",
  "cookie-cutter-core",
@@ -584,7 +584,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-shared-memory"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "memmap2",
  "rustix",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-wayland"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cookie-cutter-core",
  "cookie-cutter-shared-memory",

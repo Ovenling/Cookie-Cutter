@@ -8,7 +8,7 @@ ovenling-ui = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9
 
 [package]
 name = "cookie-cutter-windows"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 publish = false

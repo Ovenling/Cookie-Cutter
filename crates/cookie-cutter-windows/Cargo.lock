@@ -661,7 +661,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ovenling-crossplatform",
  "ovenling-hotkeys",
@@ -674,7 +674,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-editor-protocol"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cookie-cutter-core",
  "cookie-cutter-shared-memory",
@@ -685,7 +685,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cairo-rs",
  "cookie-cutter-core",
@@ -703,7 +703,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-shared-memory"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "memmap2",
  "rustix 1.1.6",
@@ -711,7 +711,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-windows"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytemuck",
  "cookie-cutter-core",
@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "cookie-cutter-windows-config"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cookie-cutter-core",
  "ovenling-hotkeys",
