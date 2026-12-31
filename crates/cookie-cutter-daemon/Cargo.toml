@@ -1,0 +1,53 @@
+[package]
+name = "cookie-cutter-daemon"
+description = "Cookie Cutter per-user daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+autobins = false
+
+[[bin]]
+name = "cookie-cutterd"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = { version = "1.25", features = ["extern_crate_alloc", "alloc_uninit", "zeroable_maybe_uninit"] }
+ovenling-crossplatform = { workspace = true, features = ["logind"] }
+ovenling-tray.workspace = true
+ovenling-hotkeys = { workspace = true, features = ["native"] }
+cookie-cutter-editor-protocol = { path = "../cookie-cutter-editor-protocol" }
+async-io = "2.6.0"
+async-signal = "0.2.14"
+gdk-pixbuf.workspace = true
+png.workspace = true
+futures-core = "0.3.32"
+futures-lite = "2.6.1"
+rustix = { workspace = true, features = ["event", "fs", "pipe"] }
+cookie-cutter-core = { path = "../cookie-cutter-core" }
+cookie-cutter-ipc = { path = "../cookie-cutter-ipc" }
+cookie-cutter-render = { path = "../cookie-cutter-render" }
+cookie-cutter-shared-memory = { path = "../cookie-cutter-shared-memory" }
+cookie-cutter-wayland = { path = "../cookie-cutter-wayland" }
+serde.workspace = true
+serde_json.workspace = true
+smithay-client-toolkit = { version = "0.21.1", default-features = false, features = ["xkbcommon"] }
+thiserror.workspace = true
+toml.workspace = true
+unicode-segmentation.workspace = true
+uuid.workspace = true
+wayland-backend = "0.3.17"
+wayland-client.workspace = true
+wayland-protocols.workspace = true
+wayland-scanner = "0.31.11"
+zbus = "5.15.0"
+
+[dev-dependencies]
+zbus = { version = "5.15.0", features = ["bus-impl"] }
+
+[lints]
+workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ovenling-x11.workspace = true

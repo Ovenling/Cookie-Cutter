@@ -1,0 +1,27 @@
+[package]
+name = "cookie-cutter-wayland"
+description = "Wayland capability discovery and protocol boundary for Cookie Cutter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ovenling-wayland.workspace = true
+ovenling-crossplatform = { workspace = true, features = ["clipboard"] }
+memmap2.workspace = true
+rustix = { workspace = true, features = ["event"] }
+cookie-cutter-shared-memory = { path = "../cookie-cutter-shared-memory" }
+cookie-cutter-core = { path = "../cookie-cutter-core" }
+serde.workspace = true
+thiserror.workspace = true
+wayland-client.workspace = true
+wayland-protocols = { workspace = true, features = ["unstable"] }
+wayland-protocols-wlr.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

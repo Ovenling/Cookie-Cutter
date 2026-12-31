@@ -1,0 +1,25 @@
+[package]
+name = "cookie-cutter-shared-memory"
+description = "Sealed anonymous frame mappings for Cookie Cutter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[target.'cfg(not(windows))'.dependencies]
+memmap2.workspace = true
+rustix.workspace = true
+
+# Only private frame creation and checked sealed mapping permit unsafe operations. The
+# daemon, renderer, and editor retain the workspace-wide unsafe-code ban.
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "deny", priority = -1 }
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"

@@ -1,0 +1,22 @@
+[package]
+name = "cookie-cutter-cli"
+description = "Cookie Cutter control client"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "cookie-cutter"
+path = "src/main.rs"
+
+[dependencies]
+cookie-cutter-core = { path = "../cookie-cutter-core" }
+cookie-cutter-ipc = { path = "../cookie-cutter-ipc" }
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

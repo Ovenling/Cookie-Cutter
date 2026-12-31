@@ -1,0 +1,262 @@
+{
+  "QR": {
+    "icon": "qr-code",
+    "codepoint": "e1df"
+  },
+  "Region": {
+    "icon": "scan",
+    "codepoint": "e257"
+  },
+  "Select": {
+    "icon": "mouse-pointer-2",
+    "codepoint": "e1c3"
+  },
+  "Pencil": {
+    "icon": "pencil",
+    "codepoint": "e1f9"
+  },
+  "Pen": {
+    "icon": "pencil",
+    "codepoint": "e1f9"
+  },
+  "Brush": {
+    "icon": "paintbrush",
+    "codepoint": "e2e7"
+  },
+  "Rectangle": {
+    "icon": "rectangle-horizontal",
+    "codepoint": "e376"
+  },
+  "Shapes": {
+    "icon": "shapes",
+    "codepoint": "e4b3"
+  },
+  "Ellipse": {
+    "icon": "circle",
+    "codepoint": "e076"
+  },
+  "Heart": {
+    "icon": "heart",
+    "codepoint": "e0f2"
+  },
+  "Star": {
+    "icon": "star",
+    "codepoint": "e176"
+  },
+  "N-gon": {
+    "icon": "pentagon",
+    "codepoint": "e52b"
+  },
+  "Triangle": {
+    "icon": "triangle",
+    "codepoint": "e192"
+  },
+  "Diamond": {
+    "icon": "diamond",
+    "codepoint": "e2d2"
+  },
+  "Hexagon": {
+    "icon": "hexagon",
+    "codepoint": "e0f3"
+  },
+  "Arrow": {
+    "icon": "arrow-up-right",
+    "codepoint": "e04d"
+  },
+  "Step": {
+    "icon": "list-ordered",
+    "codepoint": "e1d1"
+  },
+  "Text": {
+    "icon": "type",
+    "codepoint": "e198"
+  },
+  "Blur": {
+    "icon": "blend",
+    "codepoint": "e59c"
+  },
+  "Strong blur": {
+    "icon": "blend",
+    "codepoint": "e59c"
+  },
+  "Privacy": {
+    "icon": "shield",
+    "codepoint": "e158"
+  },
+  "Smart censor": {
+    "icon": "shield",
+    "codepoint": "e158"
+  },
+  "Pixelate": {
+    "icon": "grid-2x2",
+    "codepoint": "e4ff"
+  },
+  "Strong pixelate": {
+    "icon": "grid-3x3",
+    "codepoint": "e0e9"
+  },
+  "Censor": {
+    "icon": "scan-text",
+    "codepoint": "e538"
+  },
+  "Eraser": {
+    "icon": "eraser",
+    "codepoint": "e28f"
+  },
+  "Undo": {
+    "icon": "undo-2",
+    "codepoint": "e2a1"
+  },
+  "Redo": {
+    "icon": "redo-2",
+    "codepoint": "e2a0"
+  },
+  "Lower": {
+    "icon": "arrow-down",
+    "codepoint": "e042"
+  },
+  "Raise": {
+    "icon": "arrow-up",
+    "codepoint": "e04a"
+  },
+  "Bring to front": {
+    "icon": "bring-to-front",
+    "codepoint": "e4ef"
+  },
+  "Bring to back": {
+    "icon": "send-to-back",
+    "codepoint": "e4f3"
+  },
+  "Open link": {
+    "icon": "external-link",
+    "codepoint": "e0b9"
+  },
+  "Copy": {
+    "icon": "copy",
+    "codepoint": "e09e"
+  },
+  "Send to Pantry": {
+    "icon": "inbox",
+    "codepoint": "e0f7"
+  },
+  "Pin": {
+    "icon": "pin",
+    "codepoint": "e259"
+  },
+  "Save": {
+    "icon": "save",
+    "codepoint": "e14d"
+  },
+  "Save as...": {
+    "icon": "save",
+    "codepoint": "e14d"
+  },
+  "Close": {
+    "icon": "x",
+    "codepoint": "e1b2"
+  },
+  "Dismiss QR result": {
+    "icon": "x",
+    "codepoint": "e1b2"
+  },
+  "Next code": {
+    "icon": "chevron-right",
+    "codepoint": "e06f"
+  },
+  "Previous code": {
+    "icon": "chevron-left",
+    "codepoint": "e06e"
+  },
+  "Menu arrow": {
+    "icon": "chevron-down",
+    "codepoint": "e06d"
+  },
+  "Drag panel": {
+    "icon": "grip-vertical",
+    "codepoint": "e0eb"
+  },
+  "Highlight": {
+    "icon": "scan",
+    "codepoint": "e257"
+  },
+  "Highlights": {
+    "icon": "scan",
+    "codepoint": "e257"
+  },
+  "Blur highlight": {
+    "icon": "blend",
+    "codepoint": "e59c"
+  },
+  "Align text left": {
+    "icon": "text-align-start",
+    "codepoint": "e185"
+  },
+  "Align text center": {
+    "icon": "text-align-center",
+    "codepoint": "e182"
+  },
+  "Align text right": {
+    "icon": "text-align-end",
+    "codepoint": "e183"
+  },
+  "Capture": {
+    "icon": "camera",
+    "codepoint": "e064"
+  },
+  "Editor": {
+    "icon": "sliders-horizontal",
+    "codepoint": "e29a"
+  },
+  "Tools": {
+    "icon": "wrench",
+    "codepoint": "e1b1"
+  },
+  "Profiles": {
+    "icon": "layers",
+    "codepoint": "e529"
+  },
+  "Notifications": {
+    "icon": "bell",
+    "codepoint": "e059"
+  },
+  "Pins": {
+    "icon": "pin",
+    "codepoint": "e259"
+  },
+  "Limits": {
+    "icon": "gauge",
+    "codepoint": "e1bf"
+  },
+  "Search": {
+    "icon": "search",
+    "codepoint": "e151"
+  },
+  "Alignment": {
+    "icon": "grid-3x3",
+    "codepoint": "e0e9"
+  },
+  "Decrease": {
+    "icon": "minus",
+    "codepoint": "e11c"
+  },
+  "Increase": {
+    "icon": "plus",
+    "codepoint": "e13d"
+  },
+  "Unbind": {
+    "icon": "trash-2",
+    "codepoint": "e18e"
+  },
+  "Restore": {
+    "icon": "rotate-ccw",
+    "codepoint": "e148"
+  },
+  "Shortcuts": {
+    "icon": "keyboard",
+    "codepoint": "e284"
+  },
+  "Unsaved changes": {
+    "icon": "file-edit",
+    "codepoint": "e31f"
+  }
+}

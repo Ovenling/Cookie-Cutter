@@ -1,0 +1,120 @@
+schema_version = 1
+
+# Opt in to system-wide capture on Windows, X11 or Wayland with xx-hotkey-v1.
+# Omit to inherit a managed binding. Use [] to turn it off.
+# [global_shortcuts]
+# capture = ["Ctrl+Shift+F8"]
+
+[capture]
+dim_amount = 0.35
+include_cursor = false
+capture_timeout_ms = 1500
+# Native capture first; desktops without ext/wlr use their Screenshot portal.
+# Explicit options: ext-image-copy, wlr-screencopy, portal.
+preferred_backend = "auto"
+include_rolling_pin = false
+select_all_screens_by_default = true
+easy_window_selection = true
+easy_window_section_selection = true
+
+[editor]
+handle_size = 9.0
+hit_slop = 6.0
+minimum_region_size = 3.0
+undo_limit = 500
+step_counter_start = 1
+toolbar_layout = "spacious" # or "compact"
+default_tool = "region"
+show_copy = true
+show_save = true
+show_save_as = true
+show_pin = true
+separate_region_actions = true
+# Use "qr" to start with the QR scanner; a disabled default tool falls back to Region.
+# Hide optional tools and their shortcuts. Region and Select are always available.
+disabled_tools = []
+# Example: disabled_tools = ["qr", "pencil", "star", "smart-censor"]
+region_colors = ["#ffffff", "#000000"]
+selection_colors = ["#ffffff", "#000000"]
+padding_outline_color = "#00cde6"
+padding_background_color = "#00bedc30"
+selection_animation_speed = 24.0
+target_highlight_color = "#ffbf47"
+target_transition_ms = 220
+target_transition_easing = "ease-out"
+
+# All in-editor shortcuts are configurable. Omitted actions inherit defaults;
+# each present list replaces that action's bindings, and [] explicitly unbinds it.
+# Configure these in Settings > Shortcuts, or add sparse overrides here:
+[editor.shortcuts]
+# save = ["Ctrl+Alt+S"]
+# pencil = ["F2"]
+# copy = ["Enter", "Ctrl+Enter"]
+# close = []
+# qr_exit = ["Esc"]
+# Keys accept Ctrl/Alt/Shift/Super, named navigation/F keys, punctuation such as
+# Plus and Backtick, Unicode characters, U+ codepoints, and raw 0x keysyms.
+# Keypad digits (including Num Lock off) and Enter share the ordinary bindings.
+
+[save]
+directory = "xdg-pictures:Screenshots/{year}/{month}/{day}"
+filename = "Screenshot_{date}_{time}.png"
+create_directory = true
+file_mode = "0600"
+
+# Show separate Send to Pantry actions for screenshots and decoded QR text.
+[pantry]
+enable = false
+command = "pantry" # Executable name or path; no shell arguments.
+# shelf = "main" # Omit to use Pantry's default shelf.
+
+# Pin finished images with the separately installed Rolling Pin application.
+[rolling_pin]
+enable = false
+command = "rolling-pin" # Executable name or path; no shell arguments.
+
+[notifications]
+enabled = false
+timeout_ms = 3000
+
+[notifications.copy]
+enabled = true
+title = "Image copied"
+body = "The image was copied to the clipboard."
+timeout_ms = 3000
+
+[notifications.save]
+enabled = true
+title = "Image saved"
+body = "The image was saved successfully."
+timeout_ms = 3000
+
+[limits]
+easy_section_selection_timeout_ms = 1000
+maximum_easy_section_selection_windows = 64
+maximum_easy_section_selection_sections = 1024
+maximum_capture_megapixels = 128
+maximum_export_megapixels = 128
+maximum_image_dimension = 65535
+maximum_image_memory_mib = 1024
+maximum_scene_objects = 10000
+maximum_text_bytes = 65536
+
+[tools.qr]
+# Scanner feedback color; QR results do not become drawing annotations.
+color = "#34d8ea"
+
+[tools.highlight]
+opacity = 0.6
+corner_radius = 16.0
+
+[tools.blur_highlight]
+radius = 12.0
+corner_radius = 16.0
+
+# Optional overrides for built-in numbered profiles. Unset values retain each
+# preset, independently of [tools.*]. Session edits reset when the overlay closes.
+# [profiles.1.pencil]
+# color = "#2563eb"
+# [profiles.9.arrow]
+# head_style = "circle"

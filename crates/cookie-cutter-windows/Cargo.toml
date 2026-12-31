@@ -1,0 +1,72 @@
+# Keep the Win32 binary names and dependency graph independent of the Linux packages.
+[workspace]
+
+[workspace.dependencies]
+ovenling-hotkeys = { git = "https://github.com/Ovenling/ovenling-hotkeys", rev = "b6ff4d7caf80a61c8f5fcc870fb89a9bf6d83372", default-features = false }
+ovenling-tray = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473" }
+ovenling-ui = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473", default-features = false }
+
+[package]
+name = "cookie-cutter-windows"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ovenling-windows = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c", features = ["launcher", "dx12-27"] }
+ovenling-crossplatform = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c", features = ["software-painter"] }
+ovenling-tray.workspace = true
+ovenling-ui.workspace = true
+cookie-cutter-windows-config = { path = "config" }
+wgpu = { version = "27.0.1", default-features = false, features = ["std", "dx12", "wgsl"] }
+pollster = "0.4"
+ovenling-hotkeys = { workspace = true, features = ["native"] }
+cookie-cutter-core = { path = "../cookie-cutter-core" }
+cookie-cutter-editor-protocol = { path = "../cookie-cutter-editor-protocol" }
+cookie-cutter-render = { path = "../cookie-cutter-render" }
+cookie-cutter-shared-memory = { path = "../cookie-cutter-shared-memory" }
+bytemuck = "1.24"
+egui = { version = "0.33.3", default-features = false }
+egui-winit = { version = "0.33.3", default-features = false, features = ["accesskit", "clipboard", "links"] }
+epaint_default_fonts = "0.33.3"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+softbuffer = { version = "=0.4.8", default-features = false }
+encoding_rs = "0.8.35"
+image = { version = "0.25.10", default-features = false, features = ["png","jpeg","gif","bmp","tiff","webp","ico"] }
+png = "0.18.1"
+quircs = "0.10.3"
+rxing = { version = "0.9.3", default-features = false, features = ["qrcode", "decoders", "multi_barcode_readers", "encoding_rs"] }
+serde = { version="1.0.229", features=["derive"] }
+serde_json = "1.0.151"
+thiserror = "2.0.20"
+toml = "0.9.12"
+toml_edit = "0.25.11"
+uds_windows = "1.2.1"
+unicode-segmentation = "1.13.3"
+url = "2.5.8"
+uuid = { version = "1.23.1", features = ["serde", "v4"] }
+xkeysym = "0.2.1"
+windows = { version = "0.62.2", features = ["Data_Xml_Dom", "UI_Notifications", "Win32_System_WinRT"] }
+windows-sys = { version = "0.61.2", features = [
+ "Win32_System_SystemInformation",
+ "Win32_System_JobObjects", "Win32_System_SystemServices",
+ "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm",
+ "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Threading",
+ "Win32_System_RemoteDesktop", "Win32_System_DataExchange", "Win32_System_Memory",
+ "Win32_System_LibraryLoader", "Win32_System_Ole", "Win32_System_Com",
+ "Win32_UI_HiDpi", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging",
+ "Win32_UI_Controls_Dialogs", "Win32_UI_Controls", "Win32_UI_Input_KeyboardAndMouse"
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[dev-dependencies]
+ovenling-ui = { workspace = true, features = ["visual-tests"] }
+qrcode = { version = "0.14", default-features = false }

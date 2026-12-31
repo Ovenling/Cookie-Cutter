@@ -1,0 +1,20 @@
+[package]
+name = "cookie-cutter-editor-protocol"
+description = "Private toolkit-independent editor transport for Cookie Cutter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+cookie-cutter-shared-memory = { path = "../cookie-cutter-shared-memory" }
+cookie-cutter-core = { path = "../cookie-cutter-core" }
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[lints]
+workspace = true

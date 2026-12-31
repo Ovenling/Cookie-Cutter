@@ -1,0 +1,23 @@
+.TH COOKIE-CUTTERD 1 "2026-08-31" "Cookie Cutter 0.1.0"
+.SH NAME
+cookie-cutterd \- Cookie Cutter per-user X11 and Wayland daemon
+.SH SYNOPSIS
+.B cookie-cutterd
+.SH DESCRIPTION
+cookie-cutterd runs in the foreground, owns the display connections and control socket, and accepts same-UID local requests. It must run inside the graphical user session. Service management is recommended.
+.SH SECURITY
+The daemon does not provide uploads, networking, plugins, executable hooks, or raw-image IPC. Raw captures remain in memory. Normal logs exclude image content and annotation text.
+.SH SIGNALS
+SIGHUP atomically reloads configuration. SIGTERM tears down owned surfaces and exits.
+.SH CONFIGURATION
+The optional [global_shortcuts] table accepts capture = ["Ctrl+Shift+F8"]. On X11, the daemon registers available shortcuts using XKB and passive grabs. On Wayland the daemon registers these keys only when the compositor offers xx-hotkey-v1. An empty list disables inherited shortcuts. Use cookie-cutter reload after editing and cookie-cutter status --verbose to inspect registration.
+.PP
+The [notifications] table accepts global enabled and timeout_ms values. Its [notifications.copy] and [notifications.save] tables each accept enabled, title, body, and timeout_ms overrides. Notifications are off by default because global enabled is false. Setting it to true enables both Copy and Save notifications by default; either action can then be disabled independently. Global enabled is authoritative. Title and body support the {action} and {message} placeholders and may be empty. The corresponding NixOS and Home Manager options are under services.cookie-cutter.settings.notifications.
+.PP
+The [tools.highlight] table accepts opacity and corner_radius, defaulting to 0.6 and 16. The [tools.blur_highlight] table accepts radius and corner_radius, defaulting to 12 and 16. Opacity is between 0 and 1; corner radius is between 0 and 4096 logical pixels; blur radius is between 0.5 and 1024 logical pixels. Numbered profiles accept the same settings as sparse overrides. Nix settings use highlight and blurHighlight, with cornerRadius for rounded clear areas.
+.PP
+Highlight dims the rest of the capture, and Blur Highlight blurs the rest. Clear areas from Highlight and Blur Highlight combine as one union.
+.PP
+The editor toolbar_layout setting accepts spacious (default) or compact. The corresponding Nix setting is toolbarLayout. Rolling Pin and Pantry integration are disabled by default.
+.PP
+The editor default_tool and disabled_tools settings accept highlight and blur-highlight; the corresponding Nix settings are defaultTool and disabledTools.

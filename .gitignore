@@ -1,0 +1,15 @@
+/target
+/crates/cookie-cutter-windows/target
+/result
+
+# Python test caches, including caches left under pre-rename crate paths.
+__pycache__/
+
+# Standalone development environment state.
+/.devenv/
+/devenv.local.nix
+/devenv.local.yaml
+
+# Local development files
+/.codex/
+/.agents/

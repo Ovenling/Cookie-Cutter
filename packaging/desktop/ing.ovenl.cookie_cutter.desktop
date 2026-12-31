@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cookie Cutter
+Comment=Capture and annotate screenshots
+Exec=cookie-cutter capture
+Icon=ing.ovenl.cookie_cutter
+Terminal=false
+Categories=Graphics;Utility;

@@ -1,0 +1,57 @@
+.TH COOKIE-CUTTER 1 "2026-11-01" "Cookie Cutter 0.1.0"
+.SH NAME
+cookie-cutter \- control the Cookie Cutter daemon
+.SH SYNOPSIS
+.B cookie-cutter
+.RI capture " [--wait] [NOTIFICATION_OPTIONS]"
+.br
+.B cookie-cutter
+.RI "[--file PATH] [NOTIFICATION_OPTIONS]"
+.br
+.B cookie-cutter
+.RI { cancel | status | reload }
+.br
+.B cookie-cutter config check --file
+.I PATH
+.SH DESCRIPTION
+Cookie Cutter is a local-only X11 and Wayland screenshot client. The client sends an authenticated request to the per-user cookie-cutterd daemon. The daemon owns optional global capture shortcuts on X11 and on Wayland compositors offering xx-hotkey-v1. The client does not start the daemon implicitly.
+.SH COMMANDS
+.TP
+.B capture [--wait] [NOTIFICATION_OPTIONS]
+Request a new interactive capture. With --wait, wait for its terminal outcome.
+.TP
+.B --file PATH [NOTIFICATION_OPTIONS]
+Open an existing image in the editor. Without --file or a command, read one encoded image from standard input.
+.PP
+With the optional Rolling Pin integration enabled, the editor's Pin action sends the finished PNG to the independent Rolling Pin application. Rolling Pin owns pinned image windows, limits, and controls. For direct image pinning, use rolling-pin IMAGE or pipe image data to rolling-pin. To restore click-through pins, use rolling-pin pins interactive.
+.TP
+.B cancel
+Cancel an active capture. The operation is idempotent.
+.TP
+.B status [--json] [--verbose]
+Show daemon, protocol, and desktop capability status.
+.TP
+.B reload
+Atomically reload layered XDG configuration.
+.TP
+.B config check --file PATH [--print]
+Parse and validate a TOML configuration without contacting the daemon.
+With --print, emit its canonical fully-defaulted TOML representation.
+.SH NOTIFICATION OPTIONS
+These options override the active configuration only for the capture or imported-image session started by this command.
+.TP
+.B --notifications, --no-notifications
+Enable or disable success notifications.
+.TP
+.B --notification-timeout-ms MILLISECONDS
+Override the requested display duration. Zero asks the notification server to keep the notification until dismissed.
+.PP
+Copy supports --copy-notifications, --no-copy-notifications, --copy-notification-title, --copy-notification-body, and --copy-notification-timeout-ms. Save supports the same flags with the save prefix. Notifications are off by default; --notifications enables both Copy and Save notifications from the defaults. The global enable switch is authoritative, and either action can then be disabled independently. Per-action timeouts override the global timeout. Title and body templates support {action} and {message}, and may be empty.
+.SH EXIT STATUS
+0 success; 2 invalid arguments; 3 daemon unavailable; 4 capture busy; 5 mandatory compositor capability unavailable; 6 operation failure; 7 protocol mismatch.
+.SH FILES
+$XDG_RUNTIME_DIR/ing.ovenl.cookie_cutter/control.sock
+.br
+$XDG_CONFIG_HOME/ing.ovenl.cookie_cutter/config.toml
+.br
+$XDG_CONFIG_DIRS/ing.ovenl.cookie_cutter/config.toml

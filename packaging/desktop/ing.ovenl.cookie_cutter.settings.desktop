@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Cookie Cutter Settings
+Comment=Configure screenshot capture, annotations, saving, and pins
+Exec=cookie-cutter-settings
+Icon=ing.ovenl.cookie_cutter
+Terminal=false
+Categories=Settings;Graphics;
+StartupNotify=true
+StartupWMClass=ing.ovenl.cookie_cutter.settings
+Keywords=screenshot;capture;annotation;preferences;

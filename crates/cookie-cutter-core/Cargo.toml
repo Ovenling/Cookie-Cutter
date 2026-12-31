@@ -1,0 +1,21 @@
+[package]
+name = "cookie-cutter-core"
+description = "Pure geometry, scene, configuration, and export planning for Cookie Cutter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+ovenling-crossplatform.workspace = true
+ovenling-hotkeys.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+uuid.workspace = true
+
+
+[lints]
+workspace = true
