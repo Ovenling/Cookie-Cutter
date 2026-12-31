@@ -1,7 +1,7 @@
 # Cookie Cutter releases
 
 [GitHub Releases](https://github.com/ovenling/cookie-cutter/releases) offers
-x86-64 DEBs for Debian 13 and Ubuntu 26.04, RPMs for Fedora 44 and 45,
+x86-64 DEBs for Debian 13 and Ubuntu 26.04, an RPM for Fedora 44,
 and a [Windows x64 installer](#windows-x64).
 
 See the installation instructions for [native packages](../README.md#debian-ubuntu-and-fedora) and
@@ -78,10 +78,11 @@ bash packaging/windows/build.sh
 The installer is written under `$CARGO_TARGET_DIR/windows`, defaulting to
 `target/windows`. GitHub Actions checks the four executables and their shared GUI library.
 It verifies the two launcher imports, DLL exports, architecture, executable
-subsystems and system dependencies. A fresh Windows runner verifies the installer
-digest and tests installation, file versions, shortcuts, CLI and daemon
-operation, startup on a fresh install, restoring missing startup entries on upgrade, busy-file handling, settings preservation and removal.
-This check runs without taking a screenshot. To repeat it from the repository
+subsystems and DLL import names. Assembly verifies the installer checksum.
+
+The manual PowerShell test checks installation, file versions, shortcuts,
+CLI and daemon operation, startup, upgrades, busy files, settings preservation
+and removal without taking a screenshot. To run it from the repository
 root in a disposable Windows account, set the version and installer path.
 
 ```powershell

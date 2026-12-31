@@ -245,7 +245,7 @@ For Windows, see [Windows 11 x64](#windows-11-x64).
 
 Choose the x86-64 package for your distribution and version on
 [GitHub Releases](https://github.com/ovenling/cookie-cutter/releases).
-The release workflow targets Debian 13, Ubuntu 26.04, Fedora 44 and Fedora 45.
+The release workflow targets Debian 13, Ubuntu 26.04 and Fedora 44.
 [Verify the download](docs/releases.md#verify-a-download) before installing it.
 
 Run the command for your distribution from the download directory, using
