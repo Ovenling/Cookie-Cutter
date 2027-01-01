@@ -11,6 +11,8 @@
 
 Cookie Cutter is a local-only screenshot and annotation tool for [Windows 11 x64](#windows-11-x64) and Linux on X11 or Wayland. It captures every active monitor at once, freezes the desktop behind an editor, supports multiple disjoint capture regions, and can copy, save, or send the finished image to Rolling Pin.
 
+![Cookie Cutter’s annotation toolbar above a snowy cabin marked with an arrow and “Meet here”](docs/images/screenshot.webp)
+
 On Linux, Cookie Cutter supports native X11 sessions and native Wayland sessions on Hyprland, Sway, Niri, MangoWC, LabWC, Wayfire, KDE Plasma, and GNOME. It consists of:
 
 - `cookie-cutterd`, a per-user daemon that owns capture, clipboard, and editor state;
