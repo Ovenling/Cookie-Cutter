@@ -1,4 +1,6 @@
 %global debug_package %{nil}
+# Avoid generating full Rust debug data that would be stripped from the RPM.
+%global rustflags_debuginfo 0
 Name:           cookie-cutter
 Version:        %{upstream_version}
 Release:        1%{?dist}
