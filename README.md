@@ -269,6 +269,71 @@ cookie-cutter status
 Run `cookie-cutter capture` to take a screenshot or open **Cookie Cutter Settings**
 from the application menu.
 
+### Install on NixOS
+
+These steps assume an existing NixOS flake. While the repository is private,
+Nix needs GitHub read access to `Ovenling/Cookie-Cutter` even when using Cachix.
+
+**Without Cachix**, go straight to the installation steps below. Nix uses
+your configured caches and builds any missing packages locally.
+
+**With Cachix**, [enable the Ovenling cache](#enable-cachix-on-nixos) first.
+Then follow the same steps. On x86-64 Linux, Nix can download a matching
+build. Keep the app’s pinned inputs to maximize cache hits.
+
+Add this input at the top level of your system’s `flake.nix`.
+
+```nix
+inputs.cookie-cutter.url = "github:Ovenling/Cookie-Cutter/v0.1.1";
+```
+
+Bind the inputs in your existing `outputs` function with
+`outputs = inputs@{ nixpkgs, ... }: ...`. Add the following entries to
+your host’s `nixpkgs.lib.nixosSystem` module list, keeping your other modules.
+
+```nix
+modules = [
+  ./configuration.nix
+  inputs.cookie-cutter.nixosModules.default
+  ({ pkgs, ... }: {
+    services.cookie-cutter = {
+      enable = true;
+      package = inputs.cookie-cutter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    };
+  })
+];
+```
+
+From the flake directory, replace `HOST` with the name under
+`nixosConfigurations` and apply the configuration.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+```
+
+Keep the updated `flake.lock`. Run `cookie-cutter capture` in a graphical session.
+
+#### Enable Cachix on NixOS
+
+This optional step trusts Ovenling’s signing key system-wide. Do it once
+for all Ovenling apps. Add these settings inside `configuration.nix`,
+appending to existing lists if present. The cache is public and needs no token.
+
+```nix
+nix.settings.substituters = [ "https://ovenling.cachix.org" ];
+nix.settings.trusted-public-keys = [
+  "ovenling.cachix.org-1:vqCffyVwImYT90BabnmfjphNsqCeiFj7KHYtrf/by10="
+];
+```
+
+Before adding the app, rebuild with your host name and check that both
+the URL and the signing key appear in the output.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+grep -F ovenling.cachix.org /etc/nix/nix.conf
+```
+
 ### Home Manager
 
 For one user, import the Home Manager module. The package, app, NixOS module
@@ -355,7 +420,7 @@ cookie-cutter.url = "git+file:///absolute/path/to/cookie-cutter?ref=HEAD&rev=<fu
 
 ### NixOS module
 
-Use the same `cookie-cutter` flake input and pass `specialArgs = { inherit inputs; };` to `nixosSystem`.
+For the extended example below, use the [release input](#install-on-nixos) and pass `specialArgs = { inherit inputs; };` to `nixosSystem`.
 
 The NixOS module installs Cookie Cutter and a global per-user service definition. The daemon still runs separately in each graphical user's session; it never runs as root.
 
@@ -405,9 +470,7 @@ For a declarative install, set the flake input URL to
 `github:ovenling/cookie-cutter/TAG` and add
 `inputs.cookie-cutter.packages.${pkgs.stdenv.hostPlatform.system}.cookie-cutter`
 to `environment.systemPackages` or `home.packages`. Commit your configuration's
-`flake.lock` to record the exact revision and dependencies. If the publisher
-provides a Cachix cache, you can configure its URL and public signing key to
-reuse matching builds. Overriding `nixpkgs` can require a local build.
+`flake.lock` to record the exact revision and dependencies. See [Cachix setup](#enable-cachix-on-nixos). Overriding `nixpkgs` can require a local build.
 
 ### Build from source
 

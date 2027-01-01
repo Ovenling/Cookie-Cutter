@@ -7,6 +7,9 @@ and a [Windows x64 installer](#windows-x64).
 See the installation instructions for [native packages](../README.md#debian-ubuntu-and-fedora) and
 [Nix](../README.md#install-only-the-package).
 
+GitHub provides the tagged application source as ZIP and tar.gz downloads.
+These generated downloads are outside the release manifest and `SHA256SUMS`.
+
 ## Verify a download
 
 Replace `TAG` and `FILE` with the release tag and downloaded filename to verify it.
@@ -162,7 +165,7 @@ and verifies the immutable release.
 
 The Windows job passes its SHA-256 digest separately from the installer.
 Assembly checks the installer, native packages and Nix outputs
-against the pinned commit and version, then adds the source archive, SPDX
+against the pinned commit and version, then adds the SPDX
 inventory, manifest and `SHA256SUMS`. Only the publish job has `contents: write`. It checks
 the checksum list against the digest from assembly, verifies the exact
 file set and checks every uploaded digest before publishing. It uses
